@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>K-Means 클러스터링</title>
+    <script src="/static/script.js"></script>
+    <style>
+        .metrics-box {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-top: 20px;
+            display: inline-block;
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <h2>K-Means 클러스터링</h2>
+
+    <input type="file" id="fileInput"><br><br>
+    <input type="number" id="kValue" placeholder="K 값 입력"><br><br>
+    <button onclick="runClustering()">실행</button>
+
+    <div id="resultsContainer" style="display: none;"> <h3>K-Means 클러스터링 결과:</h3>
+        <img id="resultImg" width="500">
+        
+        <h3>최적의 K값 선택가이드(엘보우 메서드)</h3>
+        <img id="elbowImg" width="500">
+        
+        <div id="metricsArea" class="metrics-box">
+            <h4>모델 성능 지표 (K=<span id="metricK"></span>)</h4>
+            <p>
+                <strong>관성 (Inertia):</strong> <span id="inertiaValue">N/A</span> 
+                <small>(낮을수록 좋음)</small>
+            </p>
+            <p>
+                <strong>실루엣 계수:</strong> <span id="silhouetteValue">N/A</span>
+                <small>(1에 가까울수록 좋음)</small>
+            </p>
+        </div>
+    </div> </body>
+</html>
